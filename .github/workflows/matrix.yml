@@ -6,8 +6,8 @@ on:
 jobs:
   code-format:
     runs-on: ubuntu-latest
-    fail-fast: false
     strategy:    #matrix-config
+      fail-fast: false
       matrix:
         go: ['1.22', '1.23', '1.24'] 
 
