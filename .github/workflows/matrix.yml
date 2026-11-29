@@ -1,0 +1,31 @@
+#Goal to install multiple versions of go and do linting for multiple versions.
+
+name: Go Linter
+on:
+  workflow_dispatch:
+jobs:
+  code-format:
+    runs-on: ubuntu-latest
+    strategy:    #matrix-config
+      fail-fast: false
+      matrix:
+        go: ['1.26', '1.27'] 
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: true
+          cache-dependency-path: go.sum
+              
+      - name: Run Go Formatter
+        run: go fmt
+        working-directory: backend
+
+      - name: Run Go Vet
+        run: go vet
+        working-directory: backend  
