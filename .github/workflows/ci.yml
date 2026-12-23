@@ -54,7 +54,7 @@ jobs:
               uses: actions/setup-go@v6
               with:
                 go-version-file: 'backend/go.mod'
-                cache-dependency-path: go.sum
+                cache-dependency-path: 'backend/go.sum'
             
             - name: Run Go Formatter
               run: go fmt
